@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>守护校园饮用水 · SDG6 项目式学习平台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">💧</span>
+      <div class="brand-text">
+        <h1>守护校园饮用水</h1>
+        <p class="subtitle">SDG6 · 清洁饮水与卫生设施 · 小学信息科技项目式学习平台</p>
+      </div>
+    </div>
+    <div class="role-switch">
+      <button id="btn-student" class="role-btn active">🎓 学生端</button>
+      <button id="btn-teacher" class="role-btn">👩‍🏫 教师端</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ============ 学生端 ============ -->
+    <section id="view-student" class="view">
+      <div class="hero">
+        <h2>我们的探究主题</h2>
+        <p>围绕校园饮用水安全与节约用水，运用信息检索、问卷、数据处理等数字化方法，开展一次完整的项目式学习。</p>
+      </div>
+
+      <!-- 项目进度地图 -->
+      <div class="progress-map" id="progress-map"></div>
+
+      <div class="lesson-grid" id="student-lesson-grid"></div>
+    </section>
+
+    <!-- ============ 教师端 ============ -->
+    <section id="view-teacher" class="view hidden">
+      <nav class="teacher-tabs">
+        <button class="tab active" data-tab="tasks">📋 任务管理</button>
+        <button class="tab" data-tab="resources">📚 资源管理</button>
+        <button class="tab" data-tab="submissions">🗂️ 成果汇集</button>
+        <button class="tab" data-tab="eval">🏅 过程性评价</button>
+        <button class="tab" data-tab="data">💾 数据备份</button>
+        <button class="tab-reset" id="btn-reset">↺ 恢复默认数据</button>
+      </nav>
+      <div id="teacher-panel"></div>
+    </section>
+  </main>
+
+  <!-- ============ 课时详情模态框（学生端） ============ -->
+  <div id="lesson-modal" class="modal hidden">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box">
+      <button class="modal-close" data-close>×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ 数据处理与可视化工具（第5课时） ============ -->
+  <div id="data-tool-modal" class="modal hidden">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box modal-box-wide">
+      <button class="modal-close" data-close>×</button>
+      <div id="data-tool-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ 任务编辑模态框（教师端） ============ -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box">
+      <button class="modal-close" data-close>×</button>
+      <div id="edit-body"></div>
+    </div>
+  </div>
+
+  <!-- 隐藏的文件导入控件 -->
+  <input type="file" id="import-file" accept="application/json,.json" class="hidden">
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
